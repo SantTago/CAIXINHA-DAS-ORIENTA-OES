@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixinha das Orientações - Fisioterapia Completa</title>
+    <style>
+        :root {
+            --primary: #5fa8d3;
+            --secondary: #ffafcc;
+            --accent: #d4a373;
+            --bg: #f0f7fa;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Animação da Caixa */
+        .caixa-mestre {
+            width: 220px;
+            height: 220px;
+            cursor: pointer;
+            position: relative;
+            perspective: 1000px;
+            margin-bottom: 50px;
+        }
+
+        .caixa-visual {
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .caixa-visual:hover {
+            transform: rotateY(10deg) scale(1.05);
+        }
+
+        /* Grid de Tópicos Robusto */
+        .painel-orientacoes {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border-bottom: 5px solid var(--primary);
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: var(--primary);
+            color: white;
+        }
+
+        .card i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Modal Expandido */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 0 100px rgba(0,0,0,0.3);
+            z-index: 100;
+            width: 85%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 99;
+        }
+
+        .btn-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .contato-fixo {
+            margin-top: 50px;
+            padding: 20px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .contato-fixo:hover {
+            transform: scale(1.1);
+            background: #ff85a1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📦 CAIXINHA DAS ORIENTAÇÕES</h1>
+        <p>Explore o universo da Fisioterapia Infantil com um clique.</p>
+    </header>
+
+    <div class="caixa-mestre" onclick="abrirPainel()">
+        <div class="caixa-visual" id="boxText">
+            🎁<br>Clique para abrir o mundo do seu bebê!
+        </div>
+    </div>
+
+    <div class="painel-orientacoes" id="painel">
+        <div class="card" onclick="exibir('estímulos')">👶 Estímulos 0-3 Meses</div>
+        <div class="card" onclick="exibir('posicionamento')">🛌 Posicionamento Ideal</div>
+        
+        <div class="card" onclick="exibir('craniana')">💆 Assimetria Craniana</div>
+        <div class="card" onclick="exibir('torcicolo')">🦒 Torcicolo Congênito</div>
+        <div class="card" onclick="exibir('digestivo')">🍼 Cólicas e Refluxo</div>
+        <div class="card" onclick="exibir('respiratoria')">🫁 Fisioterapia Respiratória</div>
+        <div class="card" onclick="exibir('neuro')">🧠 Fisioterapia Neurofuncional</div>
+        <div class="card" onclick="exibir('pisada')">👣 Tipo de Pisada</div>
+        <div class="card" onclick="exibir('laser')">⚡ Laserterapia Pediátrica</div>
+        <div class="card" onclick="exibir('alerta')">⚠️ Sinais de Alerta</div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="fechar()"></div>
+    <div class="modal" id="modal">
+        <span class="btn-close" onclick="fechar()">&times;</span>
+        <div id="conteudo-modal"></div>
+    </div>
+
+    <a href="https://wa.me/5588992901543?text=Olá! Gostaria de uma orientação personalizada sobre o desenvolvimento do meu bebê." class="btn-whatsapp">
+        📱 Falar com a Fisioterapeuta
+    </a>
+
+    <script>
+        function abrirPainel() {
+            document.getElementById('painel').style.display = 'grid';
+            document.getElementById('boxText').innerHTML = "✨ CAIXA ABERTA ✨<br>Veja abaixo:";
+            document.getElementById('boxText').style.background = '#e9c46a';
+            window.scrollTo({ top: 500, behavior: 'smooth' });
+        }
+
+        const info = {
+            'estímulos': `
+                <h2>👶 Estímulos nos Primeiros Meses</h2>
+                <p>O desenvolvimento nos primeiros 3 meses é extraordinário e molda o futuro[cite: 6, 9, 18].</p>
+                <ul>
+                    <li><strong>0-1 Mês:</strong> Tummy Time adaptado no peito (30s a 1min) e contato pele a pele[cite: 61, 64, 66].</li>
+                    <li><strong>1-2 Meses:</strong> Aumente para 1-2 minutos no chão com estímulos visuais[cite: 85, 86].</li>
+                    <li><strong>2-3 Meses:</strong> Inicie a rolagem assistida e estimulação auditiva direcional[cite: 121, 128].</li>
+                </ul>`,
+            'posicionamento': `
+                <h2>🛌 Posicionamento e Conforto</h2>
+                <p>A forma como posicionamos o bebê previne tensões musculares e assimetrias[cite: 39, 40].</p>
+                <ul>
+                    <li><strong>No Berço:</strong> Alterne o lado da cabeça diariamente[cite: 42, 43].</li>
+                    <li><strong>No Colo:</strong> Use conscientemente ambos os braços para carregar o bebê[cite: 47, 48].</li>
+                    <li><strong>Bebê Conforto:</strong> Evite períodos prolongados; use apenas para deslocamentos[cite: 51, 52].</li>
+                </ul>`,
+            'craniana': `
+                <h2>💆 Assimetrias Cranianas</h2>
+                <p>Muitos bebês preferem virar a cabeça para um só lado, o que pode achatar o crânio[cite: 23, 24].</p>
+                <ul>
+                    <li><strong>Observação:</strong> Fique atenta se a cabeça parece desalinhada ou com um lado mais "plano".</li>
+                    <li><strong>Prevenção:</strong> Estímulos de rotação ativa de cabeça para o lado não preferencial[cite: 90, 93].</li>
+                    <li><strong>Apoio Profissional:</strong> Avaliação precoce evita a necessidade de capacetes corretivos.</li>
+                </ul>`,
+            'digestivo': `
+                <h2>🍼 Cólicas, Disquesia e Refluxo</h2>
+                <p>O sistema digestivo do bebê ainda está amadurecendo.</p>
+                <ul>
+                    <li><strong>Manobra de Bicicleta:</strong> Ajuda na eliminação de gases e consciência corporal[cite: 104, 105].</li>
+                    <li><strong>Massagem Abdominal:</strong> Movimentos circulares leves para aliviar o desconforto[cite: 70, 133].</li>
+                    <li><strong>Terapia Manual:</strong> Ajuda a organizar o corpo e reduzir as tensões do refluxo[cite: 181].</li>
+                </ul>`,
+            'respiratoria': `
+                <h2>🫁 Fisioterapia Respiratória</h2>
+                <p>Fundamental para bebês com congestão nasal ou dificuldades respiratórias.</p>
+                <ul>
+                    <li><strong>Higiene Nasal:</strong> Técnica correta para manter as vias aéreas livres.</li>
+                    <li><strong>Manobras Suaves:</strong> Auxiliam na expectoração e melhoram a troca gasosa.</li>
+                    <li><strong>Prevenção:</strong> Evita complicações como bronquiolite e pneumonias.</li>
+                </ul>`,
+            'torcicolo': `
+                <h2>🦒 Torcicolo Congênito</h2>
+                <p>Ocorre quando o bebê apresenta uma inclinação persistente do pescoço.</p>
+                <ul>
+                    <li><strong>Sinais:</strong> Dificuldade em girar a cabeça para um lado específico[cite: 165].</li>
+                    <li><strong>Tratamento:</strong> Alongamentos suaves e exercícios de fortalecimento realizados por especialista[cite: 154, 155].</li>
+                </ul>`,
+            'neuro': `
+                <h2>🧠 Fisioterapia Neurofuncional</h2>
+                <p>Focada em bebês com atrasos no desenvolvimento motor ou condições neurológicas.</p>
+                <ul>
+                    <li><strong>Estimulação Precoce:</strong> Aproveita a plasticidade cerebral para criar novas conexões[cite: 2, 107].</li>
+                    <li><strong>Treino de Função:</strong> Foca em alcançar marcos como sentar, engatinhar e andar.</li>
+                </ul>`,
+            'pisada': `
+                <h2>👣 Tipo de Pisada</h2>
+                <p>Avaliação do alinhamento dos pés e pernas quando a criança começa a sustentar peso.</p>
+                <ul>
+                    <li><strong>Desenvolvimento:</strong> Identifica pés planos ou inclinações que podem afetar a postura futura.</li>
+                    <li><strong>Orientação:</strong> Escolha do calçado ideal e exercícios de fortalecimento plantar.</li>
+                </ul>`,
+            'laser': `
+                <h2>⚡ Laserterapia Pediátrica</h2>
+                <p>Uso de luz de baixa intensidade para acelerar a cicatrização e reduzir inflamações.</p>
+                <ul>
+                    <li><strong>Aplicações:</strong> Alívio de dores, auxílio em dermatites e auxílio na amamentação (fissuras mamilares da mãe).</li>
+                    <li><strong>Vantagem:</strong> Procedimento indolor e seguro para recém-nascidos.</li>
+                </ul>`,
+            'alerta': `
+                <h2>⚠️ Sinais de Alerta</h2>
+                <p>Não ignore os sinais do seu bebê; a intervenção precoce faz a diferença[cite: 174, 176].</p>
+                <ul>
+                    <li><strong>Tônus:</strong> Bebê excessivamente "molinho" ou muito rígido[cite: 168].</li>
+                    <li><strong>Visão:</strong> Ausência de contato visual após o 2º mês[cite: 173].</li>
+                    <li><strong>Marcos:</strong> Falta de sustentação de cabeça aos 3 meses[cite: 173].</li>
+                    <li><strong>Choro:</strong> Choro inconsolável durante atividades motoras básicas[cite: 161, 173].</li>
+                </ul>`
+        };
+
+        function exibir(chave) {
+            document.getElementById('conteudo-modal').innerHTML = info[chave];
+            document.getElementById('modal').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function fechar() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
